@@ -32,6 +32,12 @@ jobs:
 
       - name: Get dependencies
         run: flutter pub get
+      - name: Inspect Stockfish Gradle configuration
+        run: |
+          find "$HOME/.pub-cache" \
+            -path "*/stockfish-1.8.1/android/build.gradle" \
+            -print \
+            -exec cat {} \;
 
       - name: Build APK
         run: flutter build apk --release
